@@ -606,7 +606,7 @@
         .urg-liste p, .ligne div p { color: var(--text-light); }
         .urg-liste p { grid-row: 2; }
         .urg-liste svg { grid-column: 2; grid-row: 1 / span 2; }
-        .urg-liste svg, .ligne > svg { width: 24px; height: 24px; color: var(--accent-ink); transition: transform .18s; }
+        .urg-liste svg { width: 24px; height: 24px; color: var(--accent-ink); transition: transform .18s; }
         .urg-liste h3 a::after, .ligne h3 a::after { content: ""; position: absolute; inset: 0; }
         .urg .danger { grid-column: 1 / -1; margin-top: clamp(8px, 2vw, 24px); }
 
@@ -615,7 +615,7 @@
         .tarif-tete { position: sticky; top: 112px; }
         .tarif-tete .btn-outline-dark { margin-top: 24px; }
         .tarif-suite { margin-top: clamp(64px, 8vw, 112px); scroll-margin-top: 48px; }
-        .ligne { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto 24px; gap: 4px 22px; align-items: center; padding: 16px 0; }
+        .ligne { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; gap: 4px 22px; align-items: center; padding: 16px 0; }
         .ligne > img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; }
         .ligne-prix { text-align: right; font-size: .9375rem; line-height: 1.3; color: var(--text-light); }
         .ligne-prix strong { display: block; font-size: 1.5rem; font-weight: 750; letter-spacing: -.025em; color: var(--primary); white-space: nowrap; }
@@ -683,6 +683,11 @@
         .fin-tel svg { width: 30px; height: 30px; flex: none; }
         .fin-tel:active { transform: scale(.98); }
 
+        .appel-serv { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: var(--radius-btn); background: var(--accent); color: var(--on-accent); font-size: 1rem; font-weight: 700; white-space: nowrap; transition: background-color .18s, transform .18s; }
+        .appel-serv svg { width: 18px; height: 18px; flex: none; }
+        .appel-serv:active { transform: scale(.98); }
+        @media (hover: hover) { .appel-serv:hover { background: var(--accent-hover); } }
+
         /* PIED DE PAGE */
         .footer-grid { grid-template-columns: 4fr 3fr 3fr 4fr; }
         .footer-villes { align-content: start; columns: 2; column-gap: 24px; }
@@ -691,8 +696,8 @@
 
         @media (hover: hover) {
             .bref-grille a:hover { background: var(--bg-alt); }
-            .urg-liste li:hover svg, .ligne:hover > svg { transform: translateX(5px); }
-            .urg-liste li:hover h3, .ligne:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+            .urg-liste li:hover svg { transform: translateX(5px); }
+            .urg-liste li:hover h3, .ligne:not(:has(.appel-serv:hover)):hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
             .local .secteur li a:hover { color: var(--accent-light); }
             .fin-tel:hover { background: var(--primary); }
         }
@@ -720,9 +725,9 @@
         }
         @media (max-width: 379px) { .local .nb { white-space: normal; } }
         @media (max-width: 639px) {
-            .ligne { grid-template-columns: 76px minmax(0, 1fr) 22px; gap: 2px 16px; padding: 18px 0; }
-            .ligne > img { width: 76px; height: 76px; grid-row: 1 / span 2; align-self: start; }
-            .ligne > svg { grid-column: 3; grid-row: 1 / span 2; width: 22px; height: 22px; }
+            .ligne { grid-template-columns: 76px minmax(0, 1fr); gap: 2px 16px; padding: 18px 0; }
+            .ligne > img { width: 76px; height: 76px; grid-row: 1 / span 3; align-self: start; }
+            .ligne .appel-serv { grid-column: 2; margin-top: 12px; }
             .ligne-prix { grid-column: 2; grid-row: 2; margin-top: 6px; text-align: left; }
             .ligne-prix strong { display: inline; margin-left: 4px; font-size: 1.25rem; }
             .etapes-pro { grid-template-columns: 1fr; gap: 0; }
@@ -957,42 +962,54 @@ elem.appendChild(script);
                         <div><h3><a href="debouchage-canalisation/">Débouchage de canalisation</a></h3>
                         <p>Débouchage d'un évier ou d'un lavabo</p></div>
                         <p class="ligne-prix">À partir de <strong>80 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Débouchage de canalisation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="recherche de fuite.jpg" alt="Recherche de fuite" width="96" height="96">
                         <div><h3><a href="recherche-de-fuite/">Recherche de fuite</a></h3>
                         <p>Recherche d'une fuite, hors réparation</p></div>
                         <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Recherche de fuite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="chauffe eau en panne.jpg" alt="Dépannage chauffe-eau" width="96" height="96">
                         <div><h3><a href="depannage-chauffe-eau/">Dépannage de chauffe-eau</a></h3>
                         <p>Remplacement d'une résistance simple</p></div>
                         <p class="ligne-prix">À partir de <strong>100 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Dépannage de chauffe-eau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="Degats des eaux.jpg" alt="Dégât des eaux" width="96" height="96">
                         <div><h3><a href="degat-des-eaux/">Dégât des eaux</a></h3>
                         <p>Réparation d'une fuite visible</p></div>
                         <p class="ligne-prix">À partir de <strong>100 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Dégât des eaux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="Plombier Agree.jpg" alt="Plomberie commerciale" width="96" height="96">
                         <div><h3><a href="plomberie-pour-commerces/">Plomberie pour commerces</a></h3>
                         <p>Dépannage simple dans un local, hors pièces</p></div>
                         <p class="ligne-prix">À partir de <strong>100 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Plomberie pour commerces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="wc boucheé.jpg" alt="Installation sanitaire" width="96" height="96">
                         <div><h3><a href="installation-sanitaire/">Installation sanitaire</a></h3>
                         <p>Remplacement d'un robinet, hors fourniture</p></div>
                         <p class="ligne-prix">À partir de <strong>80 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Installation sanitaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
             </ul>
         </div>
@@ -1008,28 +1025,36 @@ elem.appendChild(script);
                         <div><h3><a href="vidange-fosse-septique/">Vidange de fosse septique</a></h3>
                         <p>Vidange d'une petite fosse accessible</p></div>
                         <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Vidange de fosse septique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="inspection-camera.jpg" alt="Inspection d&#39;une conduite à la caméra" width="96" height="96">
                         <div><h3><a href="curage-inspection-camera/">Curage et inspection caméra</a></h3>
                         <p>Curage ou passage de caméra sur une conduite accessible</p></div>
                         <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Curage et inspection caméra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="refoulement-egout.jpg" alt="Grille d&#39;égout bouchée par des feuilles" width="96" height="96">
                         <div><h3><a href="refoulement-egout/">Refoulement d'égout</a></h3>
                         <p>Déblocage d'un refoulement simple</p></div>
                         <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Refoulement d&#x27;égout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
                     <li class="ligne">
                         <img loading="lazy" src="raccordement-egout.jpg" alt="Pose de conduites en tranchée" width="96" height="96">
                         <div><h3><a href="raccordement-tout-a-l-egout/">Raccordement au tout-à-l'égout</a></h3>
                         <p>Raccordement court, sans obstacle</p></div>
                         <p class="ligne-prix">À partir de <strong>2 000 € TTC</strong></p>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="appel-serv" aria-label="Appeler pour : Raccordement au tout-à-l&#x27;égout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>Appeler</a>
                     </li>
             </ul>
         </div>
