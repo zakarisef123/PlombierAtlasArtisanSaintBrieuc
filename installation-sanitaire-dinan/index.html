@@ -148,11 +148,11 @@ elem.appendChild(script);
                 </a>
 
                 <nav class="main-nav">
-                    <a href="../#services">Services</a>
+                    <a href="../#services">Services et prix</a>
                     <a href="../#processus">Intervention</a>
                     <a href="../urgence-plombier/">Urgence</a>
-                    <a href="../#zones">Zones</a>
-                    <a href="../#realisations">Réalisations</a>
+                    <a href="../#zones">Villes</a>
+                    <a href="../#garanties">Garanties</a>
                     <a href="../#faq">FAQ</a>
                 </nav>
 
@@ -187,11 +187,11 @@ elem.appendChild(script);
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
         </button>
-        <a href="../#services">Services</a>
+        <a href="../#services">Services et prix</a>
         <a href="../#assainissement">Assainissement</a><a href="../#processus">Intervention</a>
         <a href="../urgence-plombier/">Urgence</a>
-        <a href="../#zones">Zones</a>
-        <a href="../#realisations">Réalisations</a>
+        <a href="../#zones">Villes</a>
+        <a href="../#garanties">Garanties</a>
         <a href="../#faq">FAQ</a>
         <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="cta-button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -203,7 +203,13 @@ elem.appendChild(script);
 
     <main>
     <section class="hero hero-page" id="top">
-        <img src="../wc boucheé.jpg" alt="Installation sanitaire" class="hero-bg-image" fetchpriority="high">
+        <div class="hero-carte" aria-hidden="true">
+            <div class="hero-carte-cadre" style="aspect-ratio:620/468">
+                <img src="../carte.svg" alt="" width="620" height="468" fetchpriority="high">
+                <span class="repere" style="left:90.5%;top:52.1%"></span>
+                <b class="repere-nom" style="left:90.5%;top:52.1%;translate:-90.5% 24px">Dinan</b>
+            </div>
+        </div>
         <div class="hero-content">
             <ol class="fil" aria-label="Vous êtes ici">
                 <li><a href="../">Accueil</a></li>
@@ -353,10 +359,10 @@ elem.appendChild(script);
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                         </svg>
-                        Nous Contacter
+                        Nous contacter
                     </h4>
                     <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');">07 56 96 27 46</a>
-                    <p>Appel gratuit sans engagement</p>
+                    <p>Devis gratuit, sans engagement</p>
                     <p>Disponible 24h/24</p>
                 </div>
                 <div class="footer-section">
@@ -364,7 +370,7 @@ elem.appendChild(script);
                         <svg viewBox="0 0 24 24" fill="currentColor">
                             <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
                         </svg>
-                        Nos Services
+                        Nos services
                     </h4>
                     <a href="../urgence-plombier/">Urgence 24h/24</a>
                     <a href="../debouchage-canalisation/">Débouchage de canalisation</a>
@@ -375,21 +381,22 @@ elem.appendChild(script);
                     <a href="../installation-sanitaire/">Installation sanitaire</a>
                     <a href="../assainissement/">Assainissement</a>
                 </div>
-                <div class="footer-section">
-                    <h4>
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                        </svg>
-                        Nos Garanties
-                    </h4>
-                    <p>Devis gratuit</p>
-                    <p>Sans dégâts</p>
-                    <p>Agréé assurances</p>
-                    <p>Satisfaction garantie</p>
+                <div class="footer-section footer-villes">
+                    <h4>Nos villes</h4>
+                    <a href="../plombier-saint-brieuc/">Saint-Brieuc</a>
+                    <a href="../plombier-ploufragan/">Ploufragan</a>
+                    <a href="../plombier-tregueux/">Trégueux</a>
+                    <a href="../plombier-plerin/">Plérin</a>
+                    <a href="../plombier-pordic/">Pordic</a>
+                    <a href="../plombier-langueux/">Langueux</a>
+                    <a href="../plombier-yffiniac/">Yffiniac</a>
+                    <a href="../plombier-lannion/">Lannion</a>
+                    <a href="../plombier-guingamp/">Guingamp</a>
+                    <a href="../plombier-dinan/">Dinan</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Atlas Artisans - Tous droits réservés</p>
+                <p>&copy; 2027 Atlas Artisans - Tous droits réservés</p>
             </div>
         </div>
     </footer>
